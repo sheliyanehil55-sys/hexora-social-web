@@ -48,7 +48,7 @@ export default function MessagesPage() {
           </p>
         </div>
         <button
-          onClick={() => downloadCsvFile(`nexora_messages_${dataset?.account.username ?? 'export'}.csv`, buildMessagesStatsCsv(analytics))}
+          onClick={() => downloadCsvFile(`hexora_messages_${dataset?.account.username ?? 'export'}.csv`, buildMessagesStatsCsv(analytics))}
           className="px-4 py-2.5 rounded-xl font-bold text-xs inline-flex items-center gap-2 cursor-pointer"
           style={{ background: 'var(--secondary-soft)', color: 'var(--secondary)' }}
         >
