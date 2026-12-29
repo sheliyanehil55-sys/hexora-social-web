@@ -29,7 +29,7 @@ export function getDemoDataset(): LoadedAccountDataset {
   const rand = createSeededRandom(20261228);
   const now = Date.now();
   const dayMs = 86400000;
-  const accountId = 'demo_nexora_account';
+  const accountId = 'demo_hexora_account';
   const importId = 'demo_import_1';
   const ownerName = 'Aarav Mehta';
 
