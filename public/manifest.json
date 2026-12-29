@@ -1,0 +1,17 @@
+{
+  "name": "Nexora Social — Instagram Analytics",
+  "short_name": "Nexora Social",
+  "description": "Private, local-first Instagram personal analytics dashboard.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080B14",
+  "theme_color": "#8B5CF6",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
