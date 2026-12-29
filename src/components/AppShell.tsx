@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { useTranslation } from '@/i18n';
-import { NexoraLogo } from './NexoraLogo';
+import { HexoraLogo } from './HexoraLogo';
 import { DownloadAppBanner } from './DownloadAppBanner';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -106,10 +106,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="w-10 h-10 rounded-xl flex items-center justify-center border"
             style={{ background: 'var(--card)', borderColor: 'var(--border)' }}
           >
-            <NexoraLogo size={26} />
+            <HexoraLogo size={26} />
           </div>
           <div>
-            <div className="font-extrabold text-base tracking-tight">Nexora Social</div>
+            <div className="font-extrabold text-base tracking-tight">Hexora Social</div>
             <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
               {t('localOnlyBadge')}
             </div>
@@ -176,8 +176,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <div className="pt-4 mt-4 border-t space-y-2" style={{ borderColor: 'var(--border)' }}>
           <a
-            href="https://github.com/sheliyanehil55-sys/nexora-social-web/releases/download/v1.0.3/Nexora-Social.apk"
-            download="Nexora-Social.apk"
+            href="https://github.com/sheliyanehil55-sys/hexora-social-web/releases/download/v1.0.4/Hexora-Social.apk"
+            download="Hexora-Social.apk"
             className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold nx-gradient-btn shadow-md shadow-violet-600/20"
             title="Android only (7.0+)"
           >
@@ -185,7 +185,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span>Get Android APK</span>
           </a>
           <div className="text-[10px] text-center" style={{ color: 'var(--text-muted)' }}>
-            Android Only • v1.0.3
+            Android Only • v1.0.4
           </div>
           <div className="text-[9px] text-center leading-tight opacity-70 px-1" style={{ color: 'var(--text-muted)' }}>
             APK file — download at your own risk.
@@ -226,8 +226,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           style={{ background: 'color-mix(in srgb, var(--bg) 88%, transparent)', borderColor: 'var(--border)' }}
         >
           <Link href="/" className="flex items-center gap-2.5">
-            <NexoraLogo size={26} />
-            <span className="font-extrabold text-base tracking-tight">Nexora Social</span>
+            <HexoraLogo size={26} />
+            <span className="font-extrabold text-base tracking-tight">Hexora Social</span>
           </Link>
           <button
             onClick={() => setThemeMode(themeMode === 'dark' ? 'light' : 'dark')}
