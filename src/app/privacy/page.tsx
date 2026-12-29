@@ -1,4 +1,11 @@
+import type { Metadata } from 'next';
 import React from 'react';
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy — 100% Local Processing',
+  description:
+    'Nexora Social processes your Instagram export ZIP locally in your browser or device with zero uploads, zero logins, and zero tracking.',
+};
 
 export default function PrivacyPolicyPage() {
   return (
