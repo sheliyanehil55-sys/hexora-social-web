@@ -24,7 +24,7 @@ export interface LoadedAccountDataset {
   loginEvents: LoginEventRecord[];
 }
 
-const DB_NAME = 'nexora_social_web_db';
+const DB_NAME = 'hexora_social_web_db';
 const DB_VERSION = 1;
 const STORE_ACCOUNTS = 'accounts';
 const STORE_DATASETS = 'datasets';
