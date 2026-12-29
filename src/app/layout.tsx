@@ -10,9 +10,9 @@ const jakarta = Plus_Jakarta_Sans({
   variable: '--font-jakarta',
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://nexora-social-web.vercel.app';
-const SITE_NAME = 'Nexora Social';
-const DEFAULT_TITLE = 'Nexora Social — Free Private Instagram Analytics & Export ZIP Analyzer';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://hexora-social-web.vercel.app';
+const SITE_NAME = 'Hexora Social';
+const DEFAULT_TITLE = 'Hexora Social — Free Private Instagram Analytics & Export ZIP Analyzer';
 const DEFAULT_DESC =
   'Analyze your official Instagram JSON export ZIP 100% locally in your browser or Android app. Track mutual followers, non-followers, likes, DMs, reels, saved posts, heatmaps & insights with zero uploads and zero login.';
 
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: DEFAULT_TITLE,
-    template: '%s | Nexora Social',
+    template: '%s | Hexora Social',
   },
   description: DEFAULT_DESC,
   applicationName: SITE_NAME,
   category: 'technology',
   classification: 'Social Media Analytics',
   keywords: [
-    'Nexora Social',
+    'Hexora Social',
     'Instagram analytics',
     'Instagram data export analyzer',
     'Instagram ZIP viewer',
@@ -51,9 +51,9 @@ export const metadata: Metadata = {
     'Hindi Instagram analytics',
     'privacy first analytics dashboard',
   ],
-  authors: [{ name: 'Nexora Social' }],
-  creator: 'Nexora Social',
-  publisher: 'Nexora Social',
+  authors: [{ name: 'Hexora Social' }],
+  creator: 'Hexora Social',
+  publisher: 'Hexora Social',
   alternates: {
     canonical: '/',
   },
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Nexora Social — Private Instagram Analytics Dashboard',
+        alt: 'Hexora Social — Private Instagram Analytics Dashboard',
       },
     ],
   },
