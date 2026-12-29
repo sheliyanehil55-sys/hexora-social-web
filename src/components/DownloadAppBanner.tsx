@@ -35,7 +35,7 @@ export function DownloadAppBanner() {
   return (
     <footer className="mt-10 pt-2">
       <div
-        className="relative overflow-hidden rounded-3xl border p-5 sm:p-6"
+        className="relative overflow-hidden rounded-2xl sm:rounded-3xl border p-4 sm:p-6"
         style={{
           background:
             'linear-gradient(135deg, rgba(139,92,246,0.16) 0%, rgba(59,130,246,0.12) 55%, rgba(236,72,153,0.10) 100%), var(--card)',

@@ -24,31 +24,31 @@ export function StatCard({
 }) {
   const inner = (
     <div
-      className={`nx-card p-4 h-full flex flex-col justify-between transition-all ${
+      className={`nx-card p-3 sm:p-4 h-full min-w-0 flex flex-col justify-between transition-all ${
         href ? 'hover:-translate-y-0.5 hover:border-violet-500/50 cursor-pointer' : ''
       }`}
     >
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex items-center justify-between mb-2.5 sm:mb-3 gap-1">
         <div
-          className="w-9 h-9 rounded-xl flex items-center justify-center"
+          className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center shrink-0"
           style={{ background: `${accentColor}22`, color: accentColor }}
         >
           {icon}
         </div>
-        {href && <ChevronRight className="w-4 h-4" style={{ color: 'var(--text-muted)' }} />}
+        {href && <ChevronRight className="w-4 h-4 shrink-0" style={{ color: 'var(--text-muted)' }} />}
       </div>
-      <div>
-        <div className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
+      <div className="min-w-0">
+        <div className="text-[11px] sm:text-xs font-medium truncate" style={{ color: 'var(--text-secondary)' }}>
           {label}
         </div>
         {value === null ? (
-          <div className="text-xs italic font-medium mt-2" style={{ color: 'var(--text-muted)' }}>
+          <div className="text-[11px] sm:text-xs italic font-medium mt-2 truncate" style={{ color: 'var(--text-muted)' }}>
             Data unavailable
           </div>
         ) : hidden ? (
-          <div className="text-2xl font-extrabold mt-0.5 tracking-tight">••••</div>
+          <div className="text-xl sm:text-2xl font-extrabold mt-0.5 tracking-tight">••••</div>
         ) : (
-          <div className="text-2xl font-extrabold mt-0.5 tracking-tight">
+          <div className="text-xl sm:text-2xl font-extrabold mt-0.5 tracking-tight truncate">
             {formatCompactNumber(value)}
           </div>
         )}

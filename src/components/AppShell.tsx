@@ -98,7 +98,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     href === '/' ? pathname === '/' : pathname.startsWith(href);
 
   return (
-    <div className="min-h-screen flex overflow-x-hidden" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
+    <div className="min-h-screen flex overflow-x-clip" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
       {/* Desktop Sidebar */}
       <aside
         className="hidden lg:flex flex-col w-64 shrink-0 sticky top-0 h-screen px-4 py-5 border-r"
@@ -223,26 +223,67 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Mobile Top Bar (solid bg avoids heavy backdrop-blur GPU RAM on low-RAM Android phones) */}
+        {/* Mobile Top Bar — crisp, fixed-height header tuned for all phones down to 320px */}
         <header
-          className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 border-b"
-          style={{ background: 'var(--bg)', borderColor: 'var(--border)' }}
+          className="lg:hidden sticky top-0 z-40 w-full border-b"
+          style={{
+            background: 'var(--bg)',
+            borderColor: 'var(--border)',
+            paddingTop: 'env(safe-area-inset-top)',
+            paddingLeft: 'max(0.75rem, env(safe-area-inset-left))',
+            paddingRight: 'max(0.75rem, env(safe-area-inset-right))',
+          }}
         >
-          <Link href="/" className="flex items-center gap-2.5">
-            <HexoraLogo size={26} />
-            <span className="font-extrabold text-base tracking-tight">Hexora Social</span>
-          </Link>
-          <button
-            onClick={() => setThemeMode(themeMode === 'dark' ? 'light' : 'dark')}
-            className="p-2 rounded-xl border"
-            style={{ background: 'var(--card)', borderColor: 'var(--border)' }}
-            aria-label="Toggle theme"
-          >
-            {themeMode === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
+          <div className="h-14 flex items-center justify-between gap-2 min-w-0">
+            <Link href="/" className="flex items-center gap-2 min-w-0 flex-1">
+              <div
+                className="w-8 h-8 rounded-lg flex items-center justify-center border shrink-0"
+                style={{ background: 'var(--card)', borderColor: 'var(--border)' }}
+              >
+                <HexoraLogo size={20} />
+              </div>
+              <div className="min-w-0 leading-tight">
+                <div className="font-extrabold text-[14px] sm:text-base tracking-tight truncate">
+                  Hexora Social
+                </div>
+                <div
+                  className="text-[10px] font-medium truncate flex items-center gap-1"
+                  style={{ color: 'var(--success)' }}
+                >
+                  <ShieldCheck className="w-2.5 h-2.5 shrink-0" />
+                  <span className="truncate">
+                    {isDemoMode
+                      ? 'Demo Mode'
+                      : activeAccount
+                      ? `@${activeAccount.username}`
+                      : t('localOnlyBadge')}
+                  </span>
+                </div>
+              </div>
+            </Link>
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              <Link
+                href="/import"
+                className="nx-gradient-btn h-9 px-2.5 sm:px-3 rounded-xl inline-flex items-center justify-center gap-1.5 text-[11px] font-bold whitespace-nowrap"
+                aria-label="Import ZIP"
+              >
+                <Upload className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden min-[380px]:inline">Import</span>
+              </Link>
+              <button
+                onClick={() => setThemeMode(themeMode === 'dark' ? 'light' : 'dark')}
+                className="w-9 h-9 rounded-xl border inline-flex items-center justify-center shrink-0 cursor-pointer"
+                style={{ background: 'var(--card)', borderColor: 'var(--border)' }}
+                aria-label="Toggle theme"
+              >
+                {themeMode === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
+            </div>
+          </div>
         </header>
 
-        <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-24 lg:pb-10">
+        <main className="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5 pb-24 lg:pb-10 min-w-0">
           {isDemoMode && (
             <div
               className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border mb-5 text-xs sm:text-sm font-semibold"
@@ -276,22 +317,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <DownloadAppBanner />
         </main>
 
-        {/* Mobile Bottom Navigation */}
+        {/* Mobile Bottom Navigation — tuned for 320px+ with safe-area bottom inset */}
         <nav
-          className="lg:hidden fixed bottom-0 left-0 right-0 z-30 flex items-end justify-around px-2 pt-2 pb-2.5 border-t"
-          style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border)' }}
+          className="lg:hidden fixed bottom-0 left-0 right-0 z-40 flex items-end justify-around px-1 pt-1.5 border-t"
+          style={{
+            background: 'var(--bg-secondary)',
+            borderColor: 'var(--border)',
+            paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))',
+            paddingLeft: 'max(0.25rem, env(safe-area-inset-left))',
+            paddingRight: 'max(0.25rem, env(safe-area-inset-right))',
+          }}
         >
           {mobileTabs.map((tab) => {
             const Icon = tab.icon;
             const active = isActive(tab.href);
             if (tab.center) {
               return (
-                <Link key={tab.href} href={tab.href} className="flex flex-col items-center -mt-6 flex-1">
-                  <div className="nx-gradient-btn w-12 h-12 rounded-full flex items-center justify-center shadow-lg shadow-violet-600/35">
+                <Link key={tab.href} href={tab.href} className="flex flex-col items-center -mt-5 flex-1 min-w-0 px-0.5">
+                  <div className="nx-gradient-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shadow-lg shadow-violet-600/35 shrink-0">
                     <Icon className="w-5 h-5 text-white" />
                   </div>
                   <span
-                    className="text-[10.5px] font-semibold mt-1"
+                    className="text-[9.5px] sm:text-[10.5px] font-semibold mt-0.5 truncate max-w-full"
                     style={{ color: active ? 'var(--primary)' : 'var(--text-muted)' }}
                   >
                     {tab.label}
@@ -303,11 +350,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={tab.href}
                 href={tab.href}
-                className="flex flex-col items-center gap-1 py-1 flex-1"
+                className="flex flex-col items-center gap-0.5 py-1 flex-1 min-w-0 px-0.5"
                 style={{ color: active ? 'var(--primary)' : 'var(--text-muted)' }}
               >
-                <Icon className="w-5 h-5" />
-                <span className="text-[10.5px] font-medium">{tab.label}</span>
+                <Icon className="w-[19px] h-[19px] sm:w-5 sm:h-5 shrink-0" />
+                <span className="text-[9.5px] sm:text-[10.5px] font-medium truncate max-w-full">{tab.label}</span>
               </Link>
             );
           })}

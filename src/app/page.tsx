@@ -60,47 +60,47 @@ export default function HomePage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
+      {/* Header — clean responsive layout down to 320px */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-3 min-w-0">
           <div
-            className="w-12 h-12 rounded-2xl flex items-center justify-center font-extrabold text-base border"
+            className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center font-extrabold text-sm sm:text-base border shrink-0"
             style={{ background: 'var(--primary-soft)', borderColor: 'var(--primary)', color: 'var(--primary)' }}
           >
             {dataset ? getInitials(dataset.account.username) : 'HX'}
           </div>
-          <div>
-            <div className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
+          <div className="min-w-0 flex-1">
+            <div className="text-[11px] sm:text-xs font-medium truncate" style={{ color: 'var(--text-secondary)' }}>
               {greeting}
             </div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight truncate">
                 {dataset ? `@${maskUsername(dataset.account.username, hideUsernames)}` : t('appName')}
               </h1>
               <span
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold"
+                className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold shrink-0"
                 style={{ background: 'var(--success-soft)', color: 'var(--success)' }}
               >
                 <ShieldCheck className="w-3 h-3" /> Local
               </span>
             </div>
             {dataset?.latestImport?.importedAt && (
-              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+              <div className="text-[11px] truncate" style={{ color: 'var(--text-muted)' }}>
                 Imported {formatShortDate(dataset.latestImport.importedAt)}
               </div>
             )}
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
           <Link
             href="/import"
-            className="nx-gradient-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm inline-flex items-center gap-2"
+            className="nx-gradient-btn flex-1 sm:flex-none justify-center px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm inline-flex items-center gap-2 whitespace-nowrap"
           >
-            <Upload className="w-4 h-4" /> Import ZIP
+            <Upload className="w-4 h-4 shrink-0" /> Import ZIP
           </Link>
           <Link
             href="/settings"
-            className="p-2.5 rounded-xl border"
+            className="p-2.5 rounded-xl border shrink-0 inline-flex items-center justify-center"
             style={{ background: 'var(--card)', borderColor: 'var(--border)' }}
             aria-label="Settings"
           >
@@ -116,11 +116,11 @@ export default function HomePage() {
           <DateRangeBar />
 
           {/* Hero Summary Card */}
-          <div className="nx-hero p-6 sm:p-7 text-white">
+          <div className="nx-hero p-4 sm:p-7 text-white">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <div className="text-sm font-medium text-white/80">{t('totalRecordedActivities')}</div>
-                <div className="text-4xl sm:text-5xl font-extrabold tracking-tight mt-1">
+              <div className="min-w-0">
+                <div className="text-xs sm:text-sm font-medium text-white/80">{t('totalRecordedActivities')}</div>
+                <div className="text-3xl sm:text-5xl font-extrabold tracking-tight mt-1">
                   {hideSensitiveStats ? '••••••' : formatNumber(analytics.totalActivities)}
                 </div>
                 {analytics.periodComparison.percentChange !== null && (
