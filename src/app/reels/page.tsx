@@ -30,7 +30,7 @@ export default function ReelsPage() {
       {!rv.hasWatchData && (
         <div className="flex items-start gap-2.5 p-3.5 rounded-xl border text-xs font-medium" style={{ background: 'var(--warning-soft)', borderColor: 'var(--warning)', color: 'var(--warning)' }}>
           <Info className="w-4 h-4 shrink-0 mt-0.5" />
-          <span>Exact video watch history was not found in your export. Nexora never counts liked posts as watched Reels or invents watch duration.</span>
+          <span>Exact video watch history was not found in your export. Hexora never counts liked posts as watched Reels or invents watch duration.</span>
         </div>
       )}
 
