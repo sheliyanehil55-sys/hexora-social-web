@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #080b14;
+  --bg-secondary: #101522;
+  --card: #161c2c;
+  --card-elevated: #1c2438;
+  --border: #252d40;
+  --border-subtle: rgba(37, 45, 64, 0.65);
+  --text: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --primary: #8b5cf6;
+  --primary-soft: rgba(139, 92, 246, 0.16);
+  --secondary: #3b82f6;
+  --secondary-soft: rgba(59, 130, 246, 0.16);
+  --accent: #ec4899;
+  --accent-soft: rgba(236, 72, 153, 0.16);
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --error: #ef4444;
+  --error-soft: rgba(239, 68, 68, 0.16);
+  --heatmap-out: #0d111c;
+}
+
+html.light {
+  --bg: #f6f7fb;
+  --bg-secondary: #eceff6;
+  --card: #ffffff;
+  --card-elevated: #ffffff;
+  --border: #e2e8f0;
+  --border-subtle: rgba(226, 232, 240, 0.85);
+  --text: #111827;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --primary: #7c3aed;
+  --primary-soft: rgba(124, 58, 237, 0.12);
+  --secondary: #2563eb;
+  --secondary-soft: rgba(37, 99, 235, 0.12);
+  --accent: #db2777;
+  --accent-soft: rgba(219, 39, 119, 0.12);
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.12);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --error: #dc2626;
+  --error-soft: rgba(220, 38, 38, 0.12);
+  --heatmap-out: #f1f5f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+.nx-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.nx-hero {
+  background: linear-gradient(135deg, #5b21b6 0%, #4f46e5 52%, #2563eb 100%);
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.nx-gradient-btn {
+  background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+  color: #ffffff;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.nx-gradient-btn:hover {
+  opacity: 0.93;
+}
+.nx-gradient-btn:active {
+  transform: scale(0.985);
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
