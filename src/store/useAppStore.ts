@@ -11,7 +11,7 @@ import type {
 import { buildDateRange } from '@/utils/time';
 import { listAccounts } from '@/repositories/analyticsRepository';
 
-const PREFS_KEY = 'nexora_social_web_prefs_v1';
+const PREFS_KEY = 'hexora_social_web_prefs_v1';
 
 interface PersistedPrefs {
   themeMode: ThemeMode;
