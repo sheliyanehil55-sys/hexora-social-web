@@ -318,7 +318,13 @@ export function shouldSkipIrrelevantJson(normalizedPath: string): boolean {
   const lower = normalizedPath.toLowerCase();
   // Exclude Threads export so it never contaminates Instagram followers/following/profile
   if (lower.includes('/threads/') || lower.startsWith('threads/')) return true;
-  // Exclude huge unused tracking / insights / contact files to stay ultra-fast & low-RAM
+  // Exclude huge unused tracking / insights / ad / contact folders to stay ultra-fast & low-RAM
+  if (lower.includes('ads_information/')) return true;
+  if (lower.includes('past_instagram_insights/')) return true;
+  if (lower.includes('apps_and_websites_off_of_instagram/')) return true;
+  if (lower.includes('monetization/')) return true;
+  if (lower.includes('preferences/')) return true;
+  if (lower.includes('information_about_you/')) return true;
   if (lower.includes('stories_viewed.json')) return true;
   if (lower.includes('posts_viewed.json')) return true;
   if (lower.includes('advertisers_using_your_activity')) return true;

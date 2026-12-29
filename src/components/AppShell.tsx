@@ -44,6 +44,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     void hydrate();
+    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
   }, [hydrate]);
 
   useEffect(() => {
@@ -220,10 +223,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Mobile Top Bar */}
+        {/* Mobile Top Bar (solid bg avoids heavy backdrop-blur GPU RAM on low-RAM Android phones) */}
         <header
-          className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 border-b backdrop-blur-md"
-          style={{ background: 'color-mix(in srgb, var(--bg) 88%, transparent)', borderColor: 'var(--border)' }}
+          className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 border-b"
+          style={{ background: 'var(--bg)', borderColor: 'var(--border)' }}
         >
           <Link href="/" className="flex items-center gap-2.5">
             <HexoraLogo size={26} />
@@ -275,8 +278,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {/* Mobile Bottom Navigation */}
         <nav
-          className="lg:hidden fixed bottom-0 left-0 right-0 z-30 flex items-end justify-around px-2 pt-2 pb-2.5 border-t backdrop-blur-lg"
-          style={{ background: 'color-mix(in srgb, var(--bg-secondary) 94%, transparent)', borderColor: 'var(--border)' }}
+          className="lg:hidden fixed bottom-0 left-0 right-0 z-30 flex items-end justify-around px-2 pt-2 pb-2.5 border-t"
+          style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border)' }}
         >
           {mobileTabs.map((tab) => {
             const Icon = tab.icon;

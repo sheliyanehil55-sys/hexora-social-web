@@ -15,7 +15,9 @@ import {
   ingestJsonFile,
   type ParseAccumulator,
 } from '@/services/parsers/instagramParsers';
+import { detectCategoryByPath } from '@/services/parsers/schemaDetector';
 import { saveImportedDataset } from '@/repositories/analyticsRepository';
+import { isMobileBrowser } from '@/utils/sharedInbox';
 import type {
   AccountRecord,
   ImportProgressEvent,
@@ -44,7 +46,7 @@ export interface PreparedWebImport {
   skippedMediaCount: number;
 }
 
-const yieldFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+const yieldFrame = (ms = 0) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 /**
  * Browser random-access ZIP reader backed by File.slice().arrayBuffer().
@@ -90,6 +92,15 @@ export async function parseBrowserFiles(params: {
   await yieldFrame();
   checkCancel();
 
+  const isMobile = isMobileBrowser();
+  const limits = isMobile
+    ? {
+        ...DEFAULT_ZIP_LIMITS,
+        maxSingleEntryBytes: 24 * 1024 * 1024, // 24 MB single JSON cap on mobile browsers
+        maxTotalExtractedBytes: 128 * 1024 * 1024, // 128 MB total extracted JSON cap on mobile browsers
+      }
+    : DEFAULT_ZIP_LIMITS;
+
   const queue: { name: string; reader?: RandomAccessReader; entry?: ZipEntry; file?: File }[] = [];
 
   for (let i = 0; i < files.length; i++) {
@@ -108,14 +119,20 @@ export async function parseBrowserFiles(params: {
       progress: (i + 0.5) / files.length,
       detail: f.name,
     });
-    await yieldFrame();
+    await yieldFrame(8);
 
     const reader = createBrowserFileReader(f);
-    const entries = await readZipDirectory(reader, DEFAULT_ZIP_LIMITS);
+    const entries = await readZipDirectory(reader, limits);
     for (const entry of entries) {
       if (entry.isDirectory) continue;
       if (isInstagramJsonCandidate(entry.normalizedPath)) {
         if (shouldSkipIrrelevantJson(entry.normalizedPath)) {
+          acc.filesSkipped++;
+          continue;
+        }
+        // Pre-filter large unknown JSON files BEFORE decompressing so low-RAM mobile browsers stay safe
+        const detected = detectCategoryByPath(entry.normalizedPath);
+        if (detected.category === 'unknown' && entry.uncompressedSize > 2 * 1024 * 1024) {
           acc.filesSkipped++;
           continue;
         }
@@ -136,39 +153,45 @@ export async function parseBrowserFiles(params: {
   for (let idx = 0; idx < total; idx++) {
     checkCancel();
     const item = queue[idx];
-    if (idx % 6 === 0 || idx === total - 1) {
+    const isLarge = Boolean(item.entry && item.entry.uncompressedSize > 256 * 1024);
+    if (idx % (isMobile ? 2 : 6) === 0 || isLarge || idx === total - 1) {
       onProgress?.({
         stageIndex: 2,
         stageKey: 'extracting_json',
         progress: (idx + 1) / total,
         detail: `${idx + 1} / ${total} • ${item.name.split('/').pop()}`,
       });
-      await yieldFrame();
+      await yieldFrame(isLarge ? 12 : 0);
     }
 
     try {
-      let jsonText: string;
+      let jsonText: string | null = null;
       if (item.reader && item.entry) {
         totalExtractedBytes += item.entry.uncompressedSize;
-        if (totalExtractedBytes > DEFAULT_ZIP_LIMITS.maxTotalExtractedBytes) {
+        if (totalExtractedBytes > limits.maxTotalExtractedBytes) {
           acc.filesSkipped++;
           continue;
         }
-        jsonText = await extractZipEntryText(item.reader, item.entry, DEFAULT_ZIP_LIMITS);
+        jsonText = await extractZipEntryText(item.reader, item.entry, limits);
       } else if (item.file) {
         jsonText = await item.file.text();
       } else {
         continue;
       }
       ingestJsonFile(acc, item.name, jsonText, tempAccountId, importId);
+      jsonText = null;
+      if (isLarge) {
+        await yieldFrame(12);
+      }
     } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Extraction error';
       acc.filesErrored++;
       acc.diagnostics.push({
         filePath: item.name,
         category: 'error',
         status: 'error',
         recordCount: 0,
-        message: err instanceof Error ? err.message : 'Extraction error',
+        message: msg,
       });
     }
   }
@@ -215,6 +238,19 @@ export async function commitWebImport(params: {
     prepared.importId,
     params.selectedOwnerName ?? prepared.detectedOwnerName
   );
+  // Release raw parsed structures & dedupe sets immediately to cut peak mobile browser RAM during IndexedDB save
+  prepared.accumulator.rawThreads.clear();
+  prepared.accumulator.followRecords.length = 0;
+  prepared.accumulator.activityRecords.length = 0;
+  prepared.accumulator.mediaPublished.length = 0;
+  prepared.accumulator.loginEvents.length = 0;
+  prepared.accumulator.followDedupe.clear();
+  prepared.accumulator.activityDedupe.clear();
+  prepared.accumulator.mediaDedupe.clear();
+  prepared.accumulator.loginDedupe.clear();
+  prepared.accumulator.messageDedupe.clear();
+  await yieldFrame(8);
+
   for (const r of dataset.followRecords) r.accountId = accountId;
   for (const r of dataset.activityRecords) r.accountId = accountId;
   for (const c of dataset.conversations) c.accountId = accountId;
@@ -262,7 +298,17 @@ export async function commitWebImport(params: {
     diagnostics: dataset.diagnostics,
   };
 
-  await saveImportedDataset({ account, importRecord, dataset, mode: params.mode });
+  try {
+    await saveImportedDataset({ account, importRecord, dataset, mode: params.mode });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    if (/quota/i.test(msg)) {
+      throw new Error(
+        'Browser storage is full (low storage/memory). Free some space or delete old accounts in Settings, then retry.'
+      );
+    }
+    throw err;
+  }
   onProgress?.({ stageIndex: 7, stageKey: 'preparing_dashboard', progress: 1 });
   return { account, importRecord, dataset };
 }
