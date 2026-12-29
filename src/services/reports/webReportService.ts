@@ -112,7 +112,7 @@ export function generateReportHtml(params: {
 
   return `<!doctype html>
 <html>
-<head><meta charset="utf-8" /><title>Nexora Social Report - @${htmlEscape(username)}</title>
+<head><meta charset="utf-8" /><title>Hexora Social Report - @${htmlEscape(username)}</title>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0F172A; max-width: 820px; margin: 28px auto; padding: 0 24px; }
   .hero { background: linear-gradient(135deg, #5B21B6, #3B82F6); color: #fff; padding: 26px 28px; border-radius: 16px; margin-bottom: 22px; }
@@ -131,7 +131,7 @@ export function generateReportHtml(params: {
     <button onclick="window.print()" style="background:#7C3AED;color:#fff;border:0;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;">Save / Print PDF</button>
   </div>
   <div class="hero">
-    <div style="font-size:11px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;font-weight:700;">Nexora Social • Local Instagram Analytics ${isDemo ? '(DEMO DATA)' : ''}</div>
+    <div style="font-size:11px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;font-weight:700;">Hexora Social • Local Instagram Analytics ${isDemo ? '(DEMO DATA)' : ''}</div>
     <h1 style="margin:6px 0 4px;font-size:26px;">${htmlEscape(titleMap[reportType])}</h1>
     <div style="font-size:13px;opacity:.9;">@${htmlEscape(username)} • Period: ${htmlEscape(periodLabel)} • Generated ${htmlEscape(formatShortDate(Date.now()))}</div>
   </div>
