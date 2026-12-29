@@ -62,7 +62,7 @@ export function DownloadAppBanner() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-extrabold text-base sm:text-lg tracking-tight">
-                  Get Nexora Social App
+                  Get Hexora Social App
                 </h3>
                 <span
                   className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10.5px] font-bold uppercase tracking-wide"
@@ -78,7 +78,7 @@ export function DownloadAppBanner() {
                 Direct APK install — 100% offline, native SQLite &amp; fast ZIP parsing.
               </p>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
-                <span>v1.0.3</span>
+                <span>v1.0.4</span>
                 <span>•</span>
                 <span>58 MB APK</span>
                 <span>•</span>
@@ -89,8 +89,8 @@ export function DownloadAppBanner() {
 
           <div className="flex flex-col items-stretch sm:items-end gap-1.5 shrink-0">
             <a
-              href="https://github.com/sheliyanehil55-sys/nexora-social-web/releases/download/v1.0.3/Nexora-Social.apk"
-              download="Nexora-Social.apk"
+              href="https://github.com/sheliyanehil55-sys/hexora-social-web/releases/download/v1.0.4/Hexora-Social.apk"
+              download="Hexora-Social.apk"
               onClick={handleAction}
               className={`px-5 py-3 rounded-2xl font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.98] whitespace-nowrap ${
                 isIos ? 'border cursor-pointer' : 'nx-gradient-btn shadow-violet-600/30'
@@ -125,7 +125,7 @@ export function DownloadAppBanner() {
         className="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] mt-4 px-1"
         style={{ color: 'var(--text-muted)' }}
       >
-        <span>Nexora Social • 100% Local &amp; Private Instagram Analytics</span>
+        <span>Hexora Social • 100% Local &amp; Private Instagram Analytics</span>
         <span>Independent tool • Not affiliated with Instagram or Meta</span>
       </div>
 
@@ -153,7 +153,7 @@ export function DownloadAppBanner() {
               This <strong>.apk</strong> installer works only on <strong>Android devices (7.0+)</strong>. iPhone does not support APK files.
             </p>
             <p className="text-xs leading-relaxed p-3 rounded-xl" style={{ background: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}>
-              <strong>On iPhone:</strong> Open this website in <strong>Safari</strong> → tap <strong>Share</strong> → select <strong>&ldquo;Add to Home Screen&rdquo;</strong> to use Nexora Social like an app!
+              <strong>On iPhone:</strong> Open this website in <strong>Safari</strong> → tap <strong>Share</strong> → select <strong>&ldquo;Add to Home Screen&rdquo;</strong> to use Hexora Social like an app!
             </p>
             <button
               onClick={() => setShowIosNotice(false)}
