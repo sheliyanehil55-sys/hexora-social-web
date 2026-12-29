@@ -36,11 +36,11 @@ export default function ReportsPage() {
 
   const handleCsv = () => {
     if (selected === 'followers') {
-      downloadCsvFile(`nexora_followers_${dataset.account.username}.csv`, buildFollowersCsv(analytics.followers.notFollowingBack, 'not_following_back'));
+      downloadCsvFile(`hexora_followers_${dataset.account.username}.csv`, buildFollowersCsv(analytics.followers.notFollowingBack, 'not_following_back'));
     } else if (selected === 'messages') {
-      downloadCsvFile(`nexora_messages_${dataset.account.username}.csv`, buildMessagesStatsCsv(analytics));
+      downloadCsvFile(`hexora_messages_${dataset.account.username}.csv`, buildMessagesStatsCsv(analytics));
     } else {
-      downloadCsvFile(`nexora_${selected}_${dataset.account.username}.csv`, buildActivitySummaryCsv(analytics, dataset.account.username));
+      downloadCsvFile(`hexora_${selected}_${dataset.account.username}.csv`, buildActivitySummaryCsv(analytics, dataset.account.username));
     }
   };
 
