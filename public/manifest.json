@@ -1,12 +1,23 @@
 {
   "name": "Nexora Social — Instagram Analytics",
   "short_name": "Nexora Social",
-  "description": "Private, local-first Instagram personal analytics dashboard.",
+  "description": "Private, local-first Instagram personal analytics dashboard. Analyze your Instagram export ZIP with zero uploads and zero login.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#080B14",
   "theme_color": "#8B5CF6",
+  "categories": ["utilities", "social", "productivity"],
   "icons": [
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
     {
       "src": "/icon.png",
       "sizes": "512x512",
