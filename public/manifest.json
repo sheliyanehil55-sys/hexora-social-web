@@ -1,6 +1,6 @@
 {
-  "name": "Nexora Social — Instagram Analytics",
-  "short_name": "Nexora Social",
+  "name": "Hexora Social — Instagram Analytics",
+  "short_name": "Hexora Social",
   "description": "Private, local-first Instagram personal analytics dashboard. Analyze your Instagram export ZIP with zero uploads and zero login.",
   "start_url": "/",
   "display": "standalone",
