@@ -75,7 +75,7 @@ export default function FollowersPage() {
           </p>
         </div>
         <button
-          onClick={() => downloadCsvFile(`nexora_${tab}_${dataset?.account.username ?? 'export'}.csv`, buildFollowersCsv(listData, tab))}
+          onClick={() => downloadCsvFile(`hexora_${tab}_${dataset?.account.username ?? 'export'}.csv`, buildFollowersCsv(listData, tab))}
           className="px-4 py-2.5 rounded-xl font-bold text-xs inline-flex items-center gap-2 cursor-pointer"
           style={{ background: 'var(--primary-soft)', color: 'var(--primary)' }}
         >
