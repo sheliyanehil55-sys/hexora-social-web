@@ -195,7 +195,7 @@ export default function SettingsPage() {
       </div>
 
       <p className="text-xs text-center leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-        Nexora Social is an independent local analytics tool not affiliated with Instagram or Meta.
+        Hexora Social is an independent local analytics tool not affiliated with Instagram or Meta.
       </p>
     </div>
   );
