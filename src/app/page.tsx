@@ -67,7 +67,7 @@ export default function HomePage() {
             className="w-12 h-12 rounded-2xl flex items-center justify-center font-extrabold text-base border"
             style={{ background: 'var(--primary-soft)', borderColor: 'var(--primary)', color: 'var(--primary)' }}
           >
-            {dataset ? getInitials(dataset.account.username) : 'NX'}
+            {dataset ? getInitials(dataset.account.username) : 'HX'}
           </div>
           <div>
             <div className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
