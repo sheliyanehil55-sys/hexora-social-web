@@ -2,7 +2,7 @@ import type { AppLanguage } from '@/types/models';
 
 export const translations = {
   en: {
-    appName: 'Nexora Social',
+    appName: 'Hexora Social',
     tagline: 'Your Instagram. Your Insights.',
     // Tabs
     tabHome: 'Home',
@@ -155,14 +155,14 @@ export const translations = {
     dataAvailabilityInfo: 'Data Availability Guide',
     importHistory: 'Import History',
     switchAccount: 'Switch Account',
-    aboutApp: 'About Nexora Social',
+    aboutApp: 'About Hexora Social',
     // Disclaimers
     noDataTitle: 'No Export Imported Yet',
     noDataDesc: 'Import your official Instagram JSON ZIP file or explore the clearly labeled demo dashboard to get started.',
     singleExportUnfollowerNote: 'A single export cannot identify historical unfollowers. Import a newer export later to compare snapshots.',
   },
   gu: {
-    appName: 'Nexora Social',
+    appName: 'Hexora Social',
     tagline: 'તમારું ઇન્સ્ટાગ્રામ. તમારી સમજ.',
     tabHome: 'હોમ',
     tabAnalytics: 'એનાલિટિક્સ',
@@ -303,13 +303,13 @@ export const translations = {
     dataAvailabilityInfo: 'ડેટા ઉપલબ્ધતા માર્ગદર્શિકા',
     importHistory: 'ઇમ્પોર્ટ ઇતિહાસ',
     switchAccount: 'એકાઉન્ટ બદલો',
-    aboutApp: 'Nexora Social વિશે',
+    aboutApp: 'Hexora Social વિશે',
     noDataTitle: 'હજુ સુધી કોઈ એક્સપોર્ટ ઇમ્પોર્ટ નથી',
     noDataDesc: 'તમારી Instagram JSON ZIP ફાઇલ ઇમ્પોર્ટ કરો અથવા ડેમો ડેશબોર્ડ જુઓ.',
     singleExportUnfollowerNote: 'એકલા એક્સપોર્ટથી જૂના અનફોલોઅર જાણી શકાતા નથી. સરખામણી માટે નવો એક્સપોર્ટ ઇમ્પોર્ટ કરો.',
   },
   hi: {
-    appName: 'Nexora Social',
+    appName: 'Hexora Social',
     tagline: 'आपका इंस्टाग्राम। आपकी इनसाइट्स।',
     tabHome: 'होम',
     tabAnalytics: 'एनालिटिक्स',
@@ -450,7 +450,7 @@ export const translations = {
     dataAvailabilityInfo: 'डेटा उपलब्धता गाइड',
     importHistory: 'इम्पोर्ट इतिहास',
     switchAccount: 'अकाउंट बदलें',
-    aboutApp: 'Nexora Social के बारे में',
+    aboutApp: 'Hexora Social के बारे में',
     noDataTitle: 'अभी कोई एक्सपोर्ट इम्पोर्ट नहीं हुआ',
     noDataDesc: 'अपनी Instagram JSON ZIP फ़ाइल इम्पोर्ट करें या डेमो डैशबोर्ड एक्सप्लोर करें।',
     singleExportUnfollowerNote: 'एक एक्सपोर्ट से पुराने अनफॉलोअर नहीं पता चल सकते। तुलना के लिए नया एक्सपोर्ट इम्पोर्ट करें।',
